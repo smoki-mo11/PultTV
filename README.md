@@ -27,9 +27,9 @@
 
 ## Как выглядит
 
-| Пульт | Текст на телевизор | Экран и мини-пульт |
+| Пульт | Текст на телевизор | Игры / джойстик |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/pult.png" width="240" alt="Вкладка «Пульт»"> | <img src="docs/screenshots/text.png" width="240" alt="Вкладка «Текст»"> | <img src="docs/screenshots/screen.png" width="240" alt="Вкладка «Экран» с мини-пультом"> |
+| <img src="docs/screenshots/pult.png" width="240" alt="Вкладка «Пульт»"> | <img src="docs/screenshots/text.png" width="240" alt="Вкладка «Текст»"> | <img src="docs/screenshots/games.png" width="240" alt="Вкладка «Игры» — джойстик"> |
 
 ---
 
