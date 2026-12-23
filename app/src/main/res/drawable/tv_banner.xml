@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- фон -->
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="315"
+                android:centerColor="#2563EB"
+                android:endColor="#06B6D4"
+                android:startColor="#6D28D9"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- декоративные круги -->
+    <path
+        android:fillColor="#1FFFFFFF"
+        android:pathData="M272,26m-92,0a92,92 0 1,0 184,0a92,92 0 1,0 -184,0" />
+    <path
+        android:fillColor="#14FFFFFF"
+        android:pathData="M40,178m-70,0a70,70 0 1,0 140,0a70,70 0 1,0 -140,0" />
+
+    <!-- пульт -->
+    <group
+        android:pivotX="78"
+        android:pivotY="90"
+        android:rotation="-8">
+
+        <path
+            android:fillColor="#33000000"
+            android:pathData="M78,40C62.5,40 50,52.5 50,68V112C50,127.5 62.5,140 78,140C93.5,140 106,127.5 106,112V68C106,52.5 93.5,40 78,40Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M78,34C63.6,34 52,45.6 52,60V120C52,134.4 63.6,146 78,146C92.4,146 104,134.4 104,120V60C104,45.6 92.4,34 78,34Z" />
+
+        <path
+            android:fillColor="#22D3EE"
+            android:pathData="M78,56m-8,0a8,8 0 1,0 16,0a8,8 0 1,0 -16,0" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M62,92a16,16 0 1,0 32,0a16,16 0 1,0 -32,0"
+            android:strokeColor="#3B2A7A"
+            android:strokeWidth="5.5" />
+
+        <path
+            android:fillColor="#3B2A7A"
+            android:pathData="M73,84L88,92L73,100Z" />
+
+        <path
+            android:fillColor="#8B5CF6"
+            android:pathData="M70,120m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+        <path
+            android:fillColor="#22D3EE"
+            android:pathData="M86,120m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    </group>
+
+    <!-- подпись-плашки -->
+    <path
+        android:fillColor="#F2FFFFFF"
+        android:pathData="M152,62h148a7,7 0 0 1 0,14h-148a7,7 0 0 1 0,-14z" />
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M152,90h112a5,5 0 0 1 0,10h-112a5,5 0 0 1 0,-10z" />
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M152,112h82a5,5 0 0 1 0,10h-82a5,5 0 0 1 0,-10z" />
+</vector>
