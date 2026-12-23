@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Пульт для ТВ</string>
+    <string name="accessibility_label">Пульт для ТВ — ввод текста</string>
+    <string name="accessibility_description">Позволяет печатать русский текст на телевизоре прямо с телефона.</string>
+</resources>

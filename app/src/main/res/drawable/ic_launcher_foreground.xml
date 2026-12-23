@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-10"
+        android:scaleX="0.68"
+        android:scaleY="0.68">
+
+        <!-- тень под пультом -->
+        <path
+            android:fillColor="#26000000"
+            android:pathData="M54,24C43.5,24 35,32.5 35,43V73C35,83.5 43.5,92 54,92C64.5,92 73,83.5 73,73V43C73,32.5 64.5,24 54,24Z" />
+
+        <!-- корпус пульта -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,20C45.2,20 38,27.2 38,36V72C38,80.8 45.2,88 54,88C62.8,88 70,80.8 70,72V36C70,27.2 62.8,20 54,20Z" />
+
+        <!-- кнопка включения -->
+        <path
+            android:fillColor="#22D3EE"
+            android:pathData="M54,32m-5,0a5,5 0 1,0 10,0a5,5 0 1,0 -10,0" />
+
+        <!-- джойстик -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M44,55a10,10 0 1,0 20,0a10,10 0 1,0 -20,0"
+            android:strokeColor="#3B2A7A"
+            android:strokeWidth="3.5" />
+
+        <!-- play -->
+        <path
+            android:fillColor="#3B2A7A"
+            android:pathData="M51,50.5L60,55L51,59.5Z" />
+
+        <!-- нижние кнопки -->
+        <path
+            android:fillColor="#8B5CF6"
+            android:pathData="M49,72m-2.6,0a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0" />
+        <path
+            android:fillColor="#22D3EE"
+            android:pathData="M59,72m-2.6,0a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0" />
+    </group>
+</vector>

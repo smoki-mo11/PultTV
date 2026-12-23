@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Макет вкладки «Экран» с мини-пультом</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070b; font-family: "Segoe UI", Roboto, system-ui, sans-serif; }
+  .wrap { width: 540px; height: 960px; margin: 16px auto; }
+  .phone {
+    width: 360px; height: 640px; transform: scale(1.5); transform-origin: top left;
+    background: #0A0D13; color: #E9EEF8; display: flex; flex-direction: column; overflow: hidden;
+    position: relative; border-radius: 6px;
+  }
+  /* верхняя панель */
+  .top { height: 62px; display: flex; align-items: center; padding: 8px 14px 4px 10px; gap: 8px; }
+  .close { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #8E99AD; font-size: 18px; }
+  .titles { flex: 1; }
+  .title { font-size: 17px; font-weight: 500; }
+  .sub { font-size: 12px; color: #35D07F; margin-top: 1px; }
+  .power { width: 46px; height: 46px; border-radius: 50%; background: #1C2230; border: 1px solid #242C3B; color: #FF5D73; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  /* панель экрана */
+  .panel { flex: 1; display: flex; flex-direction: column; padding: 8px 16px 10px; min-height: 0; }
+  .header { height: 42px; display: flex; align-items: center; }
+  .header .section { flex: 1; font-size: 17px; font-weight: 500; }
+  .refresh { width: 42px; height: 42px; border-radius: 50%; background: #1C2230; border: 1px solid #242C3B; display: flex; align-items: center; justify-content: center; color: #E9EEF8; font-size: 17px; }
+  .controls { height: 38px; display: flex; align-items: center; font-size: 13px; color: #8E99AD; }
+  .controls .spacer { flex: 1; }
+  .sw { display: inline-flex; align-items: center; gap: 8px; }
+  .track { width: 40px; height: 22px; border-radius: 11px; background: #4F8CFF; position: relative; }
+  .track::after { content: ""; position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  /* карточка экрана */
+  .card { position: relative; flex: 1; margin-top: 10px; background: #151A25; border: 1px solid #242C3B; border-radius: 20px; overflow: hidden; min-height: 0; }
+  .tv { position: absolute; top: 4px; left: 4px; width: calc(100% - 8px); height: auto; display: block; border-radius: 4px; }
+  /* мини-пульт */
+  .minipad {
+    position: absolute; right: 8px; bottom: 8px; width: 226px;
+    background: rgba(14, 20, 32, 0.92); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 18px; padding: 0 5px 5px; box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+  }
+  .handle { height: 14px; display: flex; align-items: center; justify-content: center; }
+  .grip { width: 28px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.4); }
+  .mp-content { display: flex; align-items: center; }
+  .dpad { width: 108px; height: 108px; border-radius: 50%; background: #0E131E; border: 1px solid #242C3B; position: relative; flex: none; }
+  .rbtn { width: 30px; height: 30px; border-radius: 50%; background: #1C2230; border: 1px solid #242C3B; color: #E9EEF8; display: flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+  .rbtn.s32 { width: 32px; height: 32px; }
+  .ok { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #4F8CFF; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .dpad .rbtn { position: absolute; }
+  .dpad .up { top: 3px; left: 50%; margin-left: -15px; }
+  .dpad .down { bottom: 3px; left: 50%; margin-left: -15px; }
+  .dpad .left { left: 3px; top: 50%; margin-top: -15px; }
+  .dpad .right { right: 3px; top: 50%; margin-top: -15px; }
+  .cluster { margin-left: 4px; display: flex; flex-direction: column; align-items: center; }
+  .row { display: flex; gap: 2px; }
+  .row + .row { margin-top: 2px; }
+  .row.vol { margin-top: 2px; }
+  .row.vol .rbtn + .rbtn { margin-left: 2px; }
+  .status { margin-top: 10px; font-size: 13px; line-height: 1.35; color: #8E99AD; }
+  /* нижняя навигация */
+  .nav { margin: 0 10px 10px; padding: 6px; display: flex; gap: 6px; }
+  .tab { flex: 1; border-radius: 14px; padding: 9px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #111621; color: #8E99AD; font-size: 11px; }
+  .tab .ic { font-size: 18px; height: 22px; display: flex; align-items: center; }
+  .tab.active { background: #18243d; color: #4F8CFF; }
+  .caption { color: #8E99AD; font-size: 13px; text-align: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone">
+    <div class="top">
+      <div class="close">✕</div>
+      <div class="titles">
+        <div class="title">MIBOX3</div>
+        <div class="sub">ADB подключено</div>
+      </div>
+      <div class="power">⏻</div>
+    </div>
+    <div class="panel">
+      <div class="header">
+        <div class="section">Экран телевизора</div>
+        <div class="refresh">⟳</div>
+      </div>
+      <div class="controls">
+        <span class="sw">Авто-обновление <span class="track"></span></span>
+        <span class="spacer"></span>
+        <span class="sw">Пульт <span class="track"></span></span>
+      </div>
+      <div class="card">
+        <img class="tv" src="tv.png" alt="Экран ТВ">
+        <div class="minipad">
+          <div class="handle"><div class="grip"></div></div>
+          <div class="mp-content">
+            <div class="dpad">
+              <div class="rbtn up">▲</div>
+              <div class="rbtn down">▼</div>
+              <div class="rbtn left">◀</div>
+              <div class="rbtn right">▶</div>
+              <div class="ok">OK</div>
+            </div>
+            <div class="cluster">
+              <div class="row">
+                <div class="rbtn">←</div>
+                <div class="rbtn">⌂</div>
+              </div>
+              <div class="row">
+                <div class="rbtn">☰</div>
+                <div class="rbtn">▣</div>
+              </div>
+              <div class="row vol">
+                <div class="rbtn s32">−</div>
+                <div class="rbtn s32">🔇</div>
+                <div class="rbtn s32">+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="status">Тап — клик, свайп — прокрутка. Картинка обновляется сама.</div>
+    </div>
+    <div class="nav">
+      <div class="tab"><div class="ic">▣</div>Пульт</div>
+      <div class="tab"><div class="ic">⌨</div>Текст</div>
+      <div class="tab"><div class="ic">▦</div>Приложения</div>
+      <div class="tab active"><div class="ic">▭</div>Экран</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
