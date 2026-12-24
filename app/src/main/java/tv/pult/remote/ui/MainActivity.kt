@@ -101,6 +101,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        PultTheme.apply(this)
         super.onCreate(savedInstanceState)
 
         if (isTelevision() && !intent.getBooleanExtra("phone_ui", false)) {
@@ -129,6 +130,7 @@ class MainActivity : AppCompatActivity() {
         }.getOrNull()
         binding.tvVersion.text = "Версия ${versionName ?: "—"}"
 
+        binding.btnTheme.setOnClickListener { showThemePicker() }
         binding.btnConnect.setOnClickListener { connect() }
         binding.btnScan.setOnClickListener { scan() }
         binding.btnAtv.setOnClickListener { connectAtv() }
@@ -410,8 +412,8 @@ class MainActivity : AppCompatActivity() {
             filters = arrayOf(InputFilter.LengthFilter(6))
             hint = "6 цифр или букв A–F"
             setSingleLine(true)
-            setTextColor(ContextCompat.getColor(context, R.color.text_primary))
-            setHintTextColor(ContextCompat.getColor(context, R.color.text_secondary))
+            setTextColor(pultColor(context, R.attr.pultTextPrimary))
+            setHintTextColor(pultColor(context, R.attr.pultTextSecondary))
         }
         val container = FrameLayout(this).apply {
             val pad = (22 * resources.displayMetrics.density).toInt()
@@ -931,18 +933,36 @@ class MainActivity : AppCompatActivity() {
         startActivity(Intent(this, RemoteActivity::class.java))
     }
 
+    private fun showThemePicker() {
+        val current = PultTheme.current(this)
+        val labels = PultTheme.options.map { it.title }.toTypedArray()
+        val checked = PultTheme.options.indexOfFirst { it.id == current }.coerceAtLeast(0)
+        AlertDialog.Builder(this)
+            .setTitle("Тема оформления")
+            .setSingleChoiceItems(labels, checked) { dialog, which ->
+                val id = PultTheme.options[which].id
+                dialog.dismiss()
+                if (id != PultTheme.current(this)) {
+                    PultTheme.save(this, id)
+                    recreate()
+                }
+            }
+            .setNegativeButton("Отмена", null)
+            .show()
+    }
+
     private fun setStatus(text: String, connected: Boolean?) {
         binding.tvStatus.text = text
         binding.statusDot.setBackgroundResource(
             if (connected == true) R.drawable.bg_dot_on else R.drawable.bg_dot_off
         )
         binding.tvStatus.setTextColor(
-            ContextCompat.getColor(
+            pultColor(
                 this,
                 when (connected) {
-                    true -> R.color.good
-                    false -> R.color.bad
-                    null -> R.color.text_primary
+                    true -> R.attr.pultGood
+                    false -> R.attr.pultBad
+                    null -> R.attr.pultTextPrimary
                 }
             )
         )

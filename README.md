@@ -1,10 +1,10 @@
 # Пульт для ТВ (Android TV)
 
-[![Скачать APK](https://img.shields.io/badge/Скачать_APK-v1.10.0-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/smoki-mo11/PultTV/releases/latest/download/PultTV-v1.10.0.apk)
+[![Скачать APK](https://img.shields.io/badge/Скачать_APK-v1.11.0-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/smoki-mo11/PultTV/releases/latest/download/PultTV-v1.11.0.apk)
 
 Пульт, клавиатура, экран и геймпад для Android TV. Работает по Wi-Fi (ADB или без отладки) и Bluetooth. Без аккаунтов, облака и рекламы.
 
-**[⬇️ Скачать APK — PultTV v1.10.0](https://github.com/smoki-mo11/PultTV/releases/latest/download/PultTV-v1.10.0.apk)** · Android 8.0+
+**[⬇️ Скачать APK — PultTV v1.11.0](https://github.com/smoki-mo11/PultTV/releases/latest/download/PultTV-v1.11.0.apk)** · Android 8.0+
 
 ## Как выглядит
 
@@ -25,7 +25,8 @@
 - **Пульт** — D-pad, OK, Back, Home, Menu, громкость, mute, Play/Pause, переключение треков, питание.
 - **Текст** — печать с телефона, русский текст, голосовой ввод, буфер обмена, «Поиск YouTube».
 - **Приложения** — в режиме ADB полный список с иконками; без отладки — YouTube и Zona.
-- **Экран** (только ADB) — живой экран ТВ, тапы и свайпы, компактный мини-пульт.
+- **Экран** (только ADB) — живой экран ТВ, тапы и свайпы, компактный мини-пульт с настройкой размера. При повороте в ландшафт видео раскрывается на весь экран, в портрет возвращается интерфейс.
+- **Темы** — 4 оформления: Тёмная, Светлая, Оранжевая и Бургунди. Выбор на главном экране, применяется ко всем экранам и сохраняется.
 - **Игры** — полноэкранный геймпад с настройкой кнопок и стиков; в ADB создаёт виртуальный HID-геймпад на ТВ.
 - **Поиск приставки** — показывает все найденные устройства в сети, подключение только после выбора из списка.
 

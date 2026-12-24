@@ -36,28 +36,28 @@ class GamepadStickView @JvmOverloads constructor(
 
     private val basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.card)
+        color = pultColor(context, R.attr.pultCard)
     }
     private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.5f * density
-        color = ContextCompat.getColor(context, R.color.stroke)
+        color = pultColor(context, R.attr.pultStroke)
     }
     private val crossPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1f * density
-        color = ContextCompat.getColor(context, R.color.stroke)
+        color = pultColor(context, R.attr.pultStroke)
     }
     private val thumbPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.card_2)
+        color = pultColor(context, R.attr.pultCard2)
     }
     private val thumbRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 2f * density
-        color = ContextCompat.getColor(context, R.color.stroke)
+        color = pultColor(context, R.attr.pultStroke)
     }
-    private val accent = ContextCompat.getColor(context, R.color.accent)
+    private val accent = pultColor(context, R.attr.pultAccent)
 
     private var nx = 0f
     private var ny = 0f
@@ -169,14 +169,14 @@ class GamepadStickView @JvmOverloads constructor(
         val tx = cx + nx * travel
         val ty = cy + ny * travel
 
-        thumbPaint.color = if (active) accent else ContextCompat.getColor(context, R.color.card_2)
+        thumbPaint.color = if (active) accent else pultColor(context, R.attr.pultCard2)
         thumbPaint.alpha = if (active) 90 else 255
         canvas.drawCircle(tx, ty, thumbRadius, thumbPaint)
 
-        thumbRingPaint.color = if (active) accent else ContextCompat.getColor(context, R.color.stroke)
+        thumbRingPaint.color = if (active) accent else pultColor(context, R.attr.pultStroke)
         canvas.drawCircle(tx, ty, thumbRadius, thumbRingPaint)
 
-        thumbPaint.color = ContextCompat.getColor(context, R.color.text_primary)
+        thumbPaint.color = pultColor(context, R.attr.pultTextPrimary)
         thumbPaint.alpha = if (active) 230 else 160
         canvas.drawCircle(tx, ty, 3f * density, thumbPaint)
     }

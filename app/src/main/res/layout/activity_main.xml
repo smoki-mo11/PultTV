@@ -15,11 +15,29 @@
         android:paddingEnd="22dp"
         android:paddingBottom="28dp">
 
-        <TextView
-            style="@style/Text.Title"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Пульт для ТВ" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Text.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Пульт для ТВ" />
+
+            <ImageButton
+                android:id="@+id/btnTheme"
+                style="@style/RemoteIconButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="Тема оформления"
+                android:padding="11dp"
+                android:src="@drawable/ic_palette"
+                android:tint="?attr/pultAccent" />
+        </LinearLayout>
 
         <TextView
             style="@style/Text.Body"
@@ -54,7 +72,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:text="Не подключено"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/pultTextPrimary"
                     android:textSize="15sp" />
             </LinearLayout>
 
@@ -64,7 +82,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text=""
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/pultTextPrimary"
                 android:textSize="20sp"
                 android:fontFamily="sans-serif-medium"
                 android:visibility="gone" />
@@ -87,8 +105,8 @@
                 android:inputType="text"
                 android:maxLines="1"
                 android:padding="14dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
+                android:textColor="?attr/pultTextPrimary"
+                android:textColorHint="?attr/pultTextSecondary"
                 android:textSize="15sp" />
 
             <LinearLayout
@@ -109,8 +127,8 @@
                     android:maxLines="1"
                     android:padding="14dp"
                     android:text="5555"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
+                    android:textColor="?attr/pultTextPrimary"
+                    android:textColorHint="?attr/pultTextSecondary"
                     android:textSize="15sp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -172,7 +190,7 @@
                 android:layout_height="28dp"
                 android:layout_marginTop="14dp"
                 android:layout_gravity="center_horizontal"
-                android:indeterminateTint="@color/accent"
+                android:indeterminateTint="?attr/pultAccent"
                 android:visibility="gone" />
         </LinearLayout>
 

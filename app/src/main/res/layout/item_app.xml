@@ -25,7 +25,7 @@
             android:background="@drawable/bg_avatar"
             android:gravity="center"
             android:text="Y"
-            android:textColor="@color/accent"
+            android:textColor="?attr/pultAccent"
             android:textSize="21sp"
             android:fontFamily="sans-serif-medium" />
 
@@ -48,6 +48,6 @@
         android:maxLines="2"
         android:minLines="2"
         android:text="YouTube"
-        android:textColor="@color/text_primary"
+        android:textColor="?attr/pultTextPrimary"
         android:textSize="12sp" />
 </LinearLayout>

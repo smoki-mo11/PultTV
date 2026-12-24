@@ -22,6 +22,7 @@ class TvActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTvBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        PultTheme.apply(this)
         super.onCreate(savedInstanceState)
         binding = ActivityTvBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -84,7 +85,7 @@ class TvActivity : AppCompatActivity() {
             "Служба ввода выключена — русский текст не дойдёт."
         }
         binding.tvServiceState.setTextColor(
-            ContextCompat.getColor(this, if (service) R.color.good else R.color.warn)
+            pultColor(this, if (service) R.attr.pultGood else R.attr.pultWarn)
         )
         binding.btnEnableService.isVisible = !service
 

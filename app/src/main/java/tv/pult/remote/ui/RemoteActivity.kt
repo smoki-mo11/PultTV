@@ -108,6 +108,8 @@ class RemoteActivity : AppCompatActivity() {
     private val gpEditOriginalForeground = HashMap<Int, Drawable?>()
 
     private var gamesFullscreen = false
+    private var screenFullscreen = false
+    private var miniPadScale = 1f
     private var lastGpToastAt = 0L
 
     private val backCallback = object : OnBackPressedCallback(false) {
@@ -174,6 +176,7 @@ class RemoteActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        PultTheme.apply(this)
         super.onCreate(savedInstanceState)
 
         val atvClient = Session.atv
@@ -222,7 +225,7 @@ class RemoteActivity : AppCompatActivity() {
             binding.connState.text =
                 if (controller.isConnected) "Bluetooth подключено" else "Bluetooth: нет связи"
             binding.connState.setTextColor(
-                ContextCompat.getColor(this, if (controller.isConnected) R.color.good else R.color.bad)
+                pultColor(this, if (controller.isConnected) R.attr.pultGood else R.attr.pultBad)
             )
             binding.textHint.text =
                 "Режим Bluetooth: телефон работает как Bluetooth-клавиатура. Можно печатать латиницу, цифры и символы; русский текст так не передаётся — скажи Алисе голосом на ТВ. «Поиск YouTube» в этом режиме недоступен."
@@ -275,7 +278,7 @@ class RemoteActivity : AppCompatActivity() {
             }
         } else {
             binding.connState.text = "ADB подключено"
-            binding.connState.setTextColor(ContextCompat.getColor(this, R.color.good))
+            binding.connState.setTextColor(pultColor(this, R.attr.pultGood))
             binding.tabGames.isVisible = true
             val client = adbClient!!
             val gamepad = AdbGamepadClient(client, lifecycleScope)
@@ -305,7 +308,7 @@ class RemoteActivity : AppCompatActivity() {
             is HidState.PermissionRequired, is HidState.Error, is HidState.Ready -> {
                 if (!(hid?.isConnected == true)) {
                     binding.connState.text = "Bluetooth: нет связи"
-                    binding.connState.setTextColor(ContextCompat.getColor(this, R.color.bad))
+                    binding.connState.setTextColor(pultColor(this, R.attr.pultBad))
                 }
             }
 
@@ -321,17 +324,17 @@ class RemoteActivity : AppCompatActivity() {
             AtvRemoteClient.State.CONNECTED -> connectionOk()
             AtvRemoteClient.State.CONNECTING -> {
                 binding.connState.text = "Подключение к ТВ…"
-                binding.connState.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+                binding.connState.setTextColor(pultColor(this, R.attr.pultTextSecondary))
             }
 
             AtvRemoteClient.State.NEED_PAIRING, AtvRemoteClient.State.PIN_MISMATCH -> {
                 binding.connState.text = "Нужно спарить заново"
-                binding.connState.setTextColor(ContextCompat.getColor(this, R.color.bad))
+                binding.connState.setTextColor(pultColor(this, R.attr.pultBad))
             }
 
             AtvRemoteClient.State.DISCONNECTED -> {
                 binding.connState.text = "Нет связи с ТВ"
-                binding.connState.setTextColor(ContextCompat.getColor(this, R.color.bad))
+                binding.connState.setTextColor(pultColor(this, R.attr.pultBad))
             }
         }
     }
@@ -675,7 +678,7 @@ class RemoteActivity : AppCompatActivity() {
 
         val vib = SwitchCompat(this).apply {
             text = "Вибрация при нажатии"
-            setTextColor(ContextCompat.getColor(context, R.color.text_primary))
+            setTextColor(pultColor(context, R.attr.pultTextPrimary))
             textSize = 15f
             isChecked = gpVibration
             setOnCheckedChangeListener { _, checked ->
@@ -692,7 +695,7 @@ class RemoteActivity : AppCompatActivity() {
         )
 
         val scaleLabel = TextView(this).apply {
-            setTextColor(ContextCompat.getColor(context, R.color.text_primary))
+            setTextColor(pultColor(context, R.attr.pultTextPrimary))
             textSize = 15f
             text = "Размер кнопок: ${(gpScalePref * 100).roundToInt()}%"
         }
@@ -718,7 +721,7 @@ class RemoteActivity : AppCompatActivity() {
         container.addView(scaleBar)
 
         val sensLabel = TextView(this).apply {
-            setTextColor(ContextCompat.getColor(context, R.color.text_primary))
+            setTextColor(pultColor(context, R.attr.pultTextPrimary))
             textSize = 15f
         }
         fun sensFromDead(dead: Float): Int =
@@ -752,7 +755,7 @@ class RemoteActivity : AppCompatActivity() {
         container.addView(sensBar)
 
         val hint = TextView(this).apply {
-            setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
+            setTextColor(pultColor(context, R.attr.pultTextSecondary))
             textSize = 12.5f
             text = "Если игра реагирует на стик слишком резко — уменьши чувствительность, если движение не начинается — увеличь."
             setPadding(0, dp(4), 0, dp(4))
@@ -763,7 +766,7 @@ class RemoteActivity : AppCompatActivity() {
             text = "Расставить кнопки под себя"
             textSize = 14f
             gravity = android.view.Gravity.CENTER
-            setTextColor(ContextCompat.getColor(this@RemoteActivity, R.color.accent))
+            setTextColor(pultColor(this@RemoteActivity, R.attr.pultAccent))
             background = ContextCompat.getDrawable(this@RemoteActivity, R.drawable.bg_pill)
             setPadding(dp(12), dp(10), dp(12), dp(10))
             isClickable = true
@@ -864,10 +867,81 @@ class RemoteActivity : AppCompatActivity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        if (selectedTab == 3) {
+            if (newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                enterScreenFullscreen()
+            } else {
+                exitScreenFullscreen()
+            }
+        }
         if (selectedTab == 4) {
             ViewCompat.requestApplyInsets(binding.panelGames)
             binding.panelGames.post { if (selectedTab == 4) applyGamepadLayout() }
         }
+    }
+
+    // ---------------------------------------------------------------- экран: полный экран
+
+    private fun enterScreenFullscreen() {
+        if (screenFullscreen || selectedTab != 3) return
+        screenFullscreen = true
+        binding.topBar.isVisible = false
+        binding.bottomNav.isVisible = false
+        binding.screenHeader.isVisible = false
+        binding.screenControls.isVisible = false
+        binding.screenStatus.isVisible = false
+        binding.miniPad.isVisible = false
+        binding.panelScreen.setPadding(0, 0, 0, 0)
+        (binding.screenCard.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
+            lp.topMargin = 0
+            binding.screenCard.layoutParams = lp
+        }
+        binding.screenCard.setBackgroundColor(Color.BLACK)
+        binding.screenImage.setPadding(0, 0, 0, 0)
+        binding.screenImage.adjustViewBounds = false
+        binding.screenImage.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+        binding.screenImage.layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            android.view.Gravity.CENTER,
+        )
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, binding.root).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+    }
+
+    private fun exitScreenFullscreen() {
+        if (!screenFullscreen) return
+        screenFullscreen = false
+        binding.topBar.isVisible = true
+        binding.bottomNav.isVisible = true
+        binding.screenHeader.isVisible = true
+        binding.screenControls.isVisible = true
+        binding.screenStatus.isVisible = false
+        binding.miniPad.isVisible = binding.swMiniPad.isChecked
+        val pad = (16 * resources.displayMetrics.density).toInt()
+        binding.panelScreen.setPadding(pad, pad / 2, pad, (10 * resources.displayMetrics.density).toInt())
+        (binding.screenCard.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
+            lp.topMargin = (10 * resources.displayMetrics.density).toInt()
+            binding.screenCard.layoutParams = lp
+        }
+        binding.screenCard.setBackgroundResource(R.drawable.bg_card)
+        val imgPad = (4 * resources.displayMetrics.density).toInt()
+        binding.screenImage.setPadding(imgPad, imgPad, imgPad, imgPad)
+        binding.screenImage.adjustViewBounds = true
+        binding.screenImage.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+        binding.screenImage.layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL,
+        )
+        binding.screenImage.maxHeight = binding.screenCard.height.coerceAtLeast(0)
+        WindowInsetsControllerCompat(window, binding.root).show(WindowInsetsCompat.Type.systemBars())
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+        binding.miniPad.post { clampMiniPad() }
     }
 
     private fun sizeView(view: View, width: Int, height: Int = width) {
@@ -1206,7 +1280,7 @@ class RemoteActivity : AppCompatActivity() {
     }
 
     private fun gpEditOutline(selected: Boolean): GradientDrawable {
-        val accent = ContextCompat.getColor(this, R.color.accent)
+        val accent = pultColor(this, R.attr.pultAccent)
         return GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = dp(14).toFloat()
@@ -1316,13 +1390,13 @@ class RemoteActivity : AppCompatActivity() {
         }
 
         val title = TextView(this).apply {
-            setTextColor(ContextCompat.getColor(this@RemoteActivity, R.color.text_primary))
+            setTextColor(pultColor(this@RemoteActivity, R.attr.pultTextPrimary))
             textSize = 13f
             text = "Нажми на кнопку и перетащи её"
             maxLines = 1
         }
         val sizeLabel = TextView(this).apply {
-            setTextColor(ContextCompat.getColor(this@RemoteActivity, R.color.accent))
+            setTextColor(pultColor(this@RemoteActivity, R.attr.pultAccent))
             textSize = 13f
             gravity = android.view.Gravity.END
         }
@@ -1408,9 +1482,9 @@ class RemoteActivity : AppCompatActivity() {
         textSize = 13f
         gravity = android.view.Gravity.CENTER
         setTextColor(
-            ContextCompat.getColor(
+            pultColor(
                 this@RemoteActivity,
-                if (accent) R.color.accent else R.color.text_primary,
+                if (accent) R.attr.pultAccent else R.attr.pultTextPrimary,
             )
         )
         background = ContextCompat.getDrawable(this@RemoteActivity, R.drawable.bg_pill)
@@ -1474,22 +1548,22 @@ class RemoteActivity : AppCompatActivity() {
     private fun connectionOk() {
         if (btMode) {
             binding.connState.text = "Bluetooth подключено"
-            binding.connState.setTextColor(ContextCompat.getColor(this, R.color.good))
+            binding.connState.setTextColor(pultColor(this, R.attr.pultGood))
         } else if (atvMode) {
             if (atv?.state == AtvRemoteClient.State.CONNECTED || atv?.isReady == true) {
                 binding.connState.text = "Подключено без отладки"
-                binding.connState.setTextColor(ContextCompat.getColor(this, R.color.good))
+                binding.connState.setTextColor(pultColor(this, R.attr.pultGood))
             }
         } else {
             binding.connState.text = "ADB подключено"
-            binding.connState.setTextColor(ContextCompat.getColor(this, R.color.good))
+            binding.connState.setTextColor(pultColor(this, R.attr.pultGood))
         }
     }
 
     private fun connectionLost() {
         if (btMode) {
             binding.connState.text = "Bluetooth: нет связи"
-            binding.connState.setTextColor(ContextCompat.getColor(this, R.color.bad))
+            binding.connState.setTextColor(pultColor(this, R.attr.pultBad))
             val now = System.currentTimeMillis()
             if (now - lastLostToastAt > 4000) {
                 lastLostToastAt = now
@@ -1501,13 +1575,13 @@ class RemoteActivity : AppCompatActivity() {
             val state = atv?.state
             if (state == AtvRemoteClient.State.CONNECTING) {
                 binding.connState.text = "Подключение к ТВ…"
-                binding.connState.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+                binding.connState.setTextColor(pultColor(this, R.attr.pultTextSecondary))
             } else if (state == AtvRemoteClient.State.NEED_PAIRING || state == AtvRemoteClient.State.PIN_MISMATCH) {
                 binding.connState.text = "Нужно спарить заново"
-                binding.connState.setTextColor(ContextCompat.getColor(this, R.color.bad))
+                binding.connState.setTextColor(pultColor(this, R.attr.pultBad))
             } else {
                 binding.connState.text = "Нет связи с ТВ"
-                binding.connState.setTextColor(ContextCompat.getColor(this, R.color.bad))
+                binding.connState.setTextColor(pultColor(this, R.attr.pultBad))
             }
             val now = System.currentTimeMillis()
             if (now - lastLostToastAt > 4000) {
@@ -1516,7 +1590,7 @@ class RemoteActivity : AppCompatActivity() {
             }
         } else {
             binding.connState.text = "Нет связи с ТВ"
-            binding.connState.setTextColor(ContextCompat.getColor(this, R.color.bad))
+            binding.connState.setTextColor(pultColor(this, R.attr.pultBad))
             toast("Связь с приставкой потеряна. Вернись и подключись заново.")
         }
     }
@@ -1568,6 +1642,9 @@ class RemoteActivity : AppCompatActivity() {
             releaseGamepad()
             exitGamesFullscreen()
         }
+        if (selectedTab == 3 && index != 3) {
+            exitScreenFullscreen()
+        }
         selectedTab = index
         binding.panelPad.isVisible = index == 0
         binding.panelText.isVisible = index == 1
@@ -1582,7 +1659,16 @@ class RemoteActivity : AppCompatActivity() {
         styleTab(binding.tabGames, binding.tabGamesIcon, binding.tabGamesLabel, index == 4)
 
         if (index == 2 && !appsLoaded) loadApps()
-        if (index == 3) startScreenLoop() else stopScreenLoop()
+        if (index == 3) {
+            startScreenLoop()
+            if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                enterScreenFullscreen()
+            } else {
+                exitScreenFullscreen()
+            }
+        } else {
+            stopScreenLoop()
+        }
         if (index == 4) {
             enterGamesFullscreen()
             updateGamepadUi()
@@ -1595,7 +1681,7 @@ class RemoteActivity : AppCompatActivity() {
         container.setBackgroundResource(
             if (selected) R.drawable.bg_tab_selected else R.drawable.bg_tab_unselected
         )
-        val color = ContextCompat.getColor(this, if (selected) R.color.accent else R.color.text_secondary)
+        val color = pultColor(this, if (selected) R.attr.pultAccent else R.attr.pultTextSecondary)
         icon.setColorFilter(color)
         label.setTextColor(color)
     }
@@ -1848,12 +1934,12 @@ class RemoteActivity : AppCompatActivity() {
         if (btMode) {
             binding.agentStatus.text =
                 "Режим Bluetooth (HID): телефон — Bluetooth-пульт и клавиатура. Русский текст не поддерживается."
-            binding.agentStatus.setTextColor(ContextCompat.getColor(this, R.color.good))
+            binding.agentStatus.setTextColor(pultColor(this, R.attr.pultGood))
             return
         }
         if (atvMode) {
             binding.agentStatus.text = "Режим без отладки: текст уходит на ТВ напрямую (Android TV Remote)"
-            binding.agentStatus.setTextColor(ContextCompat.getColor(this, R.color.good))
+            binding.agentStatus.setTextColor(pultColor(this, R.attr.pultGood))
             return
         }
         val connected = Session.agent?.connected?.value == true
@@ -1863,7 +1949,7 @@ class RemoteActivity : AppCompatActivity() {
             "ТВ-агент: не найден (нужен для русского текста и иконок)"
         }
         binding.agentStatus.setTextColor(
-            ContextCompat.getColor(this, if (connected) R.color.good else R.color.text_secondary)
+            pultColor(this, if (connected) R.attr.pultGood else R.attr.pultTextSecondary)
         )
     }
 
@@ -2083,7 +2169,7 @@ class RemoteActivity : AppCompatActivity() {
             if (selectedTab == 3) startScreenLoop()
         }
 
-        val uiPrefs = getSharedPreferences("pult_ui", Context.MODE_PRIVATE)
+        val uiPrefs = getSharedPreferences(PultTheme.PREFS, Context.MODE_PRIVATE)
         binding.swMiniPad.isChecked = uiPrefs.getBoolean("mini_pad", false)
         binding.swMiniPad.setOnCheckedChangeListener { _, checked ->
             uiPrefs.edit().putBoolean("mini_pad", checked).apply()
@@ -2092,6 +2178,11 @@ class RemoteActivity : AppCompatActivity() {
                 toast("Мини-пульт включён. Перетаскивай его за полоску сверху.")
             }
         }
+        miniPadScale = uiPrefs.getFloat(PultTheme.KEY_MINI_PAD_SCALE, 1f)
+            .coerceIn(MIN_MINI_SCALE, MAX_MINI_SCALE)
+        binding.btnMiniMinus.setOnClickListener { changeMiniPadScale(-0.1f) }
+        binding.btnMiniPlus.setOnClickListener { changeMiniPadScale(0.1f) }
+        applyMiniPadScale()
         updateMiniPad(binding.swMiniPad.isChecked)
         bindMiniPadDrag()
 
@@ -2143,22 +2234,43 @@ class RemoteActivity : AppCompatActivity() {
 
     private fun updateMiniPad(show: Boolean) {
         val pad = binding.miniPad
-        if (show && !pad.isVisible) {
+        if (show && !pad.isVisible && !screenFullscreen) {
             // при включении возвращаем пульт в правый нижний угол
             pad.translationX = 0f
             pad.translationY = 0f
         }
-        pad.isVisible = show
+        pad.isVisible = show && !screenFullscreen
+    }
+
+    private fun applyMiniPadScale() {
+        val pad = binding.miniPad
+        pad.scaleX = miniPadScale
+        pad.scaleY = miniPadScale
+    }
+
+    private fun changeMiniPadScale(delta: Float) {
+        val next = ((miniPadScale + delta) * 10f).roundToInt() / 10f
+        val clamped = next.coerceIn(MIN_MINI_SCALE, MAX_MINI_SCALE)
+        if (clamped == miniPadScale) return
+        miniPadScale = clamped
+        getSharedPreferences(PultTheme.PREFS, Context.MODE_PRIVATE)
+            .edit().putFloat(PultTheme.KEY_MINI_PAD_SCALE, clamped).apply()
+        applyMiniPadScale()
+        clampMiniPad()
+        binding.miniPad.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
     }
 
     /** Не даём пульту уехать за пределы карточки экрана. */
     private fun clampMiniPad() {
         val pad = binding.miniPad
+        if (screenFullscreen) return
         val parent = pad.parent as? View ?: return
         if (parent.width == 0 || parent.height == 0) return
         val margin = (8 * resources.displayMetrics.density).toInt()
-        val minTx = -(parent.width - pad.width - margin * 2).coerceAtLeast(0).toFloat()
-        val minTy = -(parent.height - pad.height - margin * 2).coerceAtLeast(0).toFloat()
+        val padW = (pad.width * miniPadScale).toInt()
+        val padH = (pad.height * miniPadScale).toInt()
+        val minTx = -(parent.width - padW - margin * 2).coerceAtLeast(0).toFloat()
+        val minTy = -(parent.height - padH - margin * 2).coerceAtLeast(0).toFloat()
         pad.translationX = pad.translationX.coerceIn(minTx, 0f)
         pad.translationY = pad.translationY.coerceIn(minTy, 0f)
     }
@@ -2190,7 +2302,12 @@ class RemoteActivity : AppCompatActivity() {
                 else -> false
             }
         }
-        pad.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> clampMiniPad() }
+        pad.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            // Масштабируем от правого нижнего угла, чтобы пульт рос вверх и влево.
+            pad.pivotX = pad.width.toFloat()
+            pad.pivotY = pad.height.toFloat()
+            clampMiniPad()
+        }
     }
 
     private suspend fun captureFrame() {
@@ -2210,11 +2327,13 @@ class RemoteActivity : AppCompatActivity() {
                 binding.screenImage.setImageBitmap(bitmap)
                 // Чёрный кадр (видео с DRM-защитой) сжимается в крошечный PNG.
                 lastFrameBlack = (bytes?.size ?: Int.MAX_VALUE) < BLACK_FRAME_BYTES
-                binding.screenHint.isVisible = lastFrameBlack
-                if (!lastFrameBlack) binding.screenStatus.text = SCREEN_HINT
+                binding.screenHint.isVisible = lastFrameBlack && !screenFullscreen
+                binding.screenStatus.text = ""
+                binding.screenStatus.isVisible = false
             } else {
                 binding.screenStatus.text =
                     "Не удалось получить кадр. Проверь, что приставка не спит, и нажми «Обновить»."
+                binding.screenStatus.isVisible = !screenFullscreen
             }
         } finally {
             capturing = false
@@ -2315,8 +2434,8 @@ class RemoteActivity : AppCompatActivity() {
     }
 
     private companion object {
-        const val SCREEN_HINT =
-            "Тап — клик на телевизоре, свайп — прокрутка. Список приложений и меню можно открывать прямо здесь."
+        const val MIN_MINI_SCALE = 0.7f
+        const val MAX_MINI_SCALE = 1.5f
 
         const val SCREEN_ATV_UNAVAILABLE =
             "Экран недоступен без отладки: скриншоты и тапы работают только в режиме ADB."

@@ -26,7 +26,7 @@
             android:padding="11dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_close"
-            android:tint="@color/text_secondary" />
+            android:tint="?attr/pultTextSecondary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -42,7 +42,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Телевизор"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/pultTextPrimary"
                 android:textSize="17sp"
                 android:fontFamily="sans-serif-medium" />
 
@@ -52,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
                 android:text="ADB подключено"
-                android:textColor="@color/good"
+                android:textColor="?attr/pultGood"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -65,7 +65,7 @@
             android:padding="12dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_power"
-            android:tint="@color/bad" />
+            android:tint="?attr/pultBad" />
     </LinearLayout>
 
     <FrameLayout
@@ -138,10 +138,10 @@
                         android:layout_height="104dp"
                         android:layout_gravity="center"
                         android:text="OK"
-                        android:textColor="@color/white"
+                        android:textColor="?attr/pultOnAccent"
                         android:textSize="19sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/accent"
+                        app:backgroundTint="?attr/pultAccent"
                         app:cornerRadius="52dp"
                         app:elevation="0dp" />
                 </FrameLayout>
@@ -295,8 +295,8 @@
                     android:maxLines="6"
                     android:minLines="3"
                     android:padding="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
+                    android:textColor="?attr/pultTextPrimary"
+                    android:textColorHint="?attr/pultTextSecondary"
                     android:textSize="16sp" />
 
                 <LinearLayout
@@ -341,7 +341,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Нажать Enter после отправки"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/pultTextSecondary"
                     android:textSize="13sp" />
 
                 <LinearLayout
@@ -438,8 +438,8 @@
                     android:inputType="text"
                     android:maxLines="1"
                     android:padding="14dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
+                    android:textColor="?attr/pultTextPrimary"
+                    android:textColorHint="?attr/pultTextSecondary"
                     android:textSize="15sp" />
 
                 <ImageButton
@@ -467,7 +467,7 @@
                 android:layout_height="28dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="10dp"
-                android:indeterminateTint="@color/accent"
+                android:indeterminateTint="?attr/pultAccent"
                 android:visibility="gone" />
 
             <TextView
@@ -503,6 +503,7 @@
             android:visibility="gone">
 
             <LinearLayout
+                android:id="@+id/screenHeader"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
@@ -526,6 +527,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/screenControls"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
@@ -539,7 +541,7 @@
                     android:checked="true"
                     android:minHeight="36dp"
                     android:text="Авто-обновление"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/pultTextSecondary"
                     android:textSize="13sp" />
 
                 <View
@@ -553,8 +555,36 @@
                     android:layout_height="wrap_content"
                     android:minHeight="36dp"
                     android:text="Пульт"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/pultTextSecondary"
                     android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btnMiniMinus"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_btn_round"
+                    android:clickable="true"
+                    android:contentDescription="Уменьшить мини-пульт"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="−"
+                    android:textColor="?attr/pultTextPrimary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnMiniPlus"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_btn_round"
+                    android:clickable="true"
+                    android:contentDescription="Увеличить мини-пульт"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="+"
+                    android:textColor="?attr/pultTextPrimary"
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <FrameLayout
@@ -580,7 +610,7 @@
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:layout_gravity="center"
-                    android:indeterminateTint="@color/accent" />
+                    android:indeterminateTint="?attr/pultAccent" />
 
                                 <!-- Мини-пульт поверх экрана: включается переключателем «Пульт» -->
                 <LinearLayout
@@ -684,10 +714,10 @@
                                 android:minHeight="0dp"
                                 android:padding="0dp"
                                 android:text="OK"
-                                android:textColor="@color/white"
+                                android:textColor="?attr/pultOnAccent"
                                 android:textSize="11sp"
                                 android:textStyle="bold"
-                                app:backgroundTint="@color/accent"
+                                app:backgroundTint="?attr/pultAccent"
                                 app:cornerRadius="18dp"
                                 app:elevation="0dp" />
                         </FrameLayout>
@@ -803,7 +833,7 @@
                     android:lineSpacingExtra="3dp"
                     android:padding="12dp"
                     android:text="На экране чёрный кадр: если сейчас играет видео, Android скрывает его из‑за DRM‑защиты. Тапы, свайпы и пульт продолжат работать."
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/pultTextPrimary"
                     android:textSize="13sp"
                     android:visibility="gone" />
             </FrameLayout>
@@ -814,7 +844,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="Тап — клик, свайп — прокрутка. Картинка обновляется сама." />
+                android:visibility="gone" />
         </LinearLayout>
 
         <!-- ПАНЕЛЬ: ГЕЙМПАД (полноэкранный, в портрете и ландшафте) -->
@@ -822,7 +852,7 @@
             android:id="@+id/panelGames"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/bg"
+            android:background="?attr/pultBg"
             android:visibility="gone">
 
             <View
@@ -947,7 +977,7 @@
                     android:id="@+id/btnGpY"
                     style="@style/GamepadButton"
                     android:layout_gravity="top|center_horizontal"
-                    android:backgroundTint="@color/warn"
+                    android:backgroundTint="?attr/pultWarn"
                     android:contentDescription="Y"
                     android:text="Y" />
 
@@ -955,7 +985,7 @@
                     android:id="@+id/btnGpX"
                     style="@style/GamepadButton"
                     android:layout_gravity="center_vertical|start"
-                    android:backgroundTint="@color/accent"
+                    android:backgroundTint="?attr/pultAccent"
                     android:contentDescription="X"
                     android:text="X" />
 
@@ -963,7 +993,7 @@
                     android:id="@+id/btnGpB"
                     style="@style/GamepadButton"
                     android:layout_gravity="center_vertical|end"
-                    android:backgroundTint="@color/bad"
+                    android:backgroundTint="?attr/pultBad"
                     android:contentDescription="B"
                     android:text="B" />
 
@@ -971,7 +1001,7 @@
                     android:id="@+id/btnGpA"
                     style="@style/GamepadButton"
                     android:layout_gravity="bottom|center_horizontal"
-                    android:backgroundTint="@color/good"
+                    android:backgroundTint="?attr/pultGood"
                     android:contentDescription="A"
                     android:text="A" />
             </FrameLayout>
@@ -1019,7 +1049,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_remote"
-                android:tint="@color/accent" />
+                android:tint="?attr/pultAccent" />
 
             <TextView
                 android:id="@+id/tabPadLabel"
@@ -1027,7 +1057,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Пульт"
-                android:textColor="@color/accent"
+                android:textColor="?attr/pultAccent"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -1050,7 +1080,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_text"
-                android:tint="@color/text_secondary" />
+                android:tint="?attr/pultTextSecondary" />
 
             <TextView
                 android:id="@+id/tabTextLabel"
@@ -1058,7 +1088,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Текст"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/pultTextSecondary"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -1081,7 +1111,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_apps"
-                android:tint="@color/text_secondary" />
+                android:tint="?attr/pultTextSecondary" />
 
             <TextView
                 android:id="@+id/tabAppsLabel"
@@ -1089,7 +1119,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Приложения"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/pultTextSecondary"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -1112,7 +1142,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_tv"
-                android:tint="@color/text_secondary" />
+                android:tint="?attr/pultTextSecondary" />
 
             <TextView
                 android:id="@+id/tabScreenLabel"
@@ -1120,7 +1150,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Экран"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/pultTextSecondary"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -1144,7 +1174,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_gamepad"
-                android:tint="@color/text_secondary" />
+                android:tint="?attr/pultTextSecondary" />
 
             <TextView
                 android:id="@+id/tabGamesLabel"
@@ -1152,7 +1182,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Игры"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/pultTextSecondary"
                 android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>

@@ -1,22 +1,271 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Тёмная (текущая) -->
     <style name="Theme.Pult" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/accent</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/accent</item>
-        <item name="colorOnPrimaryContainer">@color/white</item>
-        <item name="colorSecondary">@color/accent_2</item>
+        <item name="pultBg">#0A0D13</item>
+        <item name="pultBg2">#0E1420</item>
+        <item name="pultCard">#151A25</item>
+        <item name="pultCard2">#1C2230</item>
+        <item name="pultStroke">#242C3B</item>
+        <item name="pultTextPrimary">#E9EEF8</item>
+        <item name="pultTextSecondary">#8E99AD</item>
+        <item name="pultAccent">#4F8CFF</item>
+        <item name="pultAccent2">#8A5CFF</item>
+        <item name="pultOnAccent">#FFFFFF</item>
+        <item name="pultGood">#35D07F</item>
+        <item name="pultBad">#FF5D73</item>
+        <item name="pultWarn">#FFC24B</item>
+        <item name="pultGradStart">#111826</item>
+        <item name="pultGradCenter">#0B0F18</item>
+        <item name="pultGradEnd">#07090E</item>
+        <item name="pultRipple">#33FFFFFF</item>
+        <item name="pultInputBg">#0F141E</item>
+        <item name="pultDpadBg">#0E131E</item>
+        <item name="pultPillBg">#1A2130</item>
+        <item name="pultTabSelectedBg">#1E2637</item>
+        <item name="pultTabSelectedStroke">#2C3648</item>
+        <item name="pultMiniPadBg">#EB0E1420</item>
+        <item name="pultMiniPadStroke">#40FFFFFF</item>
+        <item name="pultHintBg">#E60E1420</item>
+        <item name="pultHintStroke">#40FFFFFF</item>
+        <item name="pultGrip">#66FFFFFF</item>
+        <item name="pultAvatarBg">#222B3D</item>
+        <item name="pultTabRipple">#22FFFFFF</item>
+        <item name="colorPrimary">?attr/pultAccent</item>
+        <item name="colorOnPrimary">?attr/pultOnAccent</item>
+        <item name="colorPrimaryContainer">?attr/pultAccent</item>
+        <item name="colorOnPrimaryContainer">?attr/pultOnAccent</item>
+        <item name="colorSecondary">?attr/pultAccent2</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSurface">@color/card</item>
-        <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="colorError">@color/bad</item>
-        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorSurface">?attr/pultCard</item>
+        <item name="colorOnSurface">?attr/pultTextPrimary</item>
+        <item name="colorSurfaceVariant">?attr/pultCard2</item>
+        <item name="colorSurfaceContainerLowest">?attr/pultBg2</item>
+        <item name="colorSurfaceContainerLow">?attr/pultBg2</item>
+        <item name="colorSurfaceContainer">?attr/pultCard</item>
+        <item name="colorSurfaceContainerHigh">?attr/pultCard</item>
+        <item name="colorSurfaceContainerHighest">?attr/pultCard2</item>
+        <item name="colorOutlineVariant">?attr/pultStroke</item>
+        <item name="colorAccent">?attr/pultAccent</item>
+        <item name="android:colorAccent">?attr/pultAccent</item>
+        <item name="colorControlActivated">?attr/pultAccent</item>
+        <item name="colorControlNormal">?attr/pultTextSecondary</item>
+        <item name="colorOnSurfaceInverse">?attr/pultTextPrimary</item>
+        <item name="colorSurfaceInverse">?attr/pultCard</item>
+        <item name="colorOnSurfaceVariant">?attr/pultTextSecondary</item>
+        <item name="colorOutline">?attr/pultStroke</item>
+        <item name="colorError">?attr/pultBad</item>
+        <item name="colorControlHighlight">?attr/pultRipple</item>
+        <item name="android:colorBackground">?attr/pultBg</item>
         <item name="android:windowBackground">@drawable/bg_app</item>
-        <item name="android:statusBarColor">@color/bg</item>
-        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:statusBarColor">?attr/pultBg</item>
+        <item name="android:navigationBarColor">?attr/pultBg</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">?attr/pultTextPrimary</item>
+        <item name="android:textColorSecondary">?attr/pultTextSecondary</item>
+        <item name="materialButtonStyle">@style/Widget.Pult.Button</item>
+    </style>
+
+    <!-- Светлая -->
+    <style name="Theme.Pult.Light" parent="Theme.Material3.Light.NoActionBar">
+        <item name="pultBg">#F5F7FB</item>
+        <item name="pultBg2">#FFFFFF</item>
+        <item name="pultCard">#FFFFFF</item>
+        <item name="pultCard2">#EEF2F8</item>
+        <item name="pultStroke">#D6DEEA</item>
+        <item name="pultTextPrimary">#172033</item>
+        <item name="pultTextSecondary">#5F6B80</item>
+        <item name="pultAccent">#2F7DF6</item>
+        <item name="pultAccent2">#6B4EFF</item>
+        <item name="pultOnAccent">#FFFFFF</item>
+        <item name="pultGood">#16A36A</item>
+        <item name="pultBad">#E0455A</item>
+        <item name="pultWarn">#D98A00</item>
+        <item name="pultGradStart">#FFFFFF</item>
+        <item name="pultGradCenter">#F4F7FC</item>
+        <item name="pultGradEnd">#E9EEF7</item>
+        <item name="pultRipple">#1F000000</item>
+        <item name="pultInputBg">#F2F5FA</item>
+        <item name="pultDpadBg">#E9EEF7</item>
+        <item name="pultPillBg">#EEF2F8</item>
+        <item name="pultTabSelectedBg">#DDE8FF</item>
+        <item name="pultTabSelectedStroke">#B8CDFB</item>
+        <item name="pultMiniPadBg">#F2FFFFFF</item>
+        <item name="pultMiniPadStroke">#40808A9A</item>
+        <item name="pultHintBg">#F2FFFFFF</item>
+        <item name="pultHintStroke">#26808A9A</item>
+        <item name="pultGrip">#66000000</item>
+        <item name="pultAvatarBg">#DCE4F0</item>
+        <item name="pultTabRipple">#1F000000</item>
+        <item name="colorPrimary">?attr/pultAccent</item>
+        <item name="colorOnPrimary">?attr/pultOnAccent</item>
+        <item name="colorPrimaryContainer">?attr/pultAccent</item>
+        <item name="colorOnPrimaryContainer">?attr/pultOnAccent</item>
+        <item name="colorSecondary">?attr/pultAccent2</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">?attr/pultCard</item>
+        <item name="colorOnSurface">?attr/pultTextPrimary</item>
+        <item name="colorSurfaceVariant">?attr/pultCard2</item>
+        <item name="colorSurfaceContainerLowest">?attr/pultBg2</item>
+        <item name="colorSurfaceContainerLow">?attr/pultBg2</item>
+        <item name="colorSurfaceContainer">?attr/pultCard</item>
+        <item name="colorSurfaceContainerHigh">?attr/pultCard</item>
+        <item name="colorSurfaceContainerHighest">?attr/pultCard2</item>
+        <item name="colorOutlineVariant">?attr/pultStroke</item>
+        <item name="colorAccent">?attr/pultAccent</item>
+        <item name="android:colorAccent">?attr/pultAccent</item>
+        <item name="colorControlActivated">?attr/pultAccent</item>
+        <item name="colorControlNormal">?attr/pultTextSecondary</item>
+        <item name="colorOnSurfaceInverse">?attr/pultTextPrimary</item>
+        <item name="colorSurfaceInverse">?attr/pultCard</item>
+        <item name="colorOnSurfaceVariant">?attr/pultTextSecondary</item>
+        <item name="colorOutline">?attr/pultStroke</item>
+        <item name="colorError">?attr/pultBad</item>
+        <item name="colorControlHighlight">?attr/pultRipple</item>
+        <item name="android:colorBackground">?attr/pultBg</item>
+        <item name="android:windowBackground">@drawable/bg_app</item>
+        <item name="android:statusBarColor">?attr/pultBg</item>
+        <item name="android:navigationBarColor">?attr/pultBg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">?attr/pultTextPrimary</item>
+        <item name="android:textColorSecondary">?attr/pultTextSecondary</item>
+        <item name="materialButtonStyle">@style/Widget.Pult.Button</item>
+    </style>
+
+    <!-- Оранжевая (светлая, в духе iPhone) -->
+    <style name="Theme.Pult.Orange" parent="Theme.Material3.Light.NoActionBar">
+        <item name="pultBg">#FFF6EC</item>
+        <item name="pultBg2">#FFFDF9</item>
+        <item name="pultCard">#FFFFFF</item>
+        <item name="pultCard2">#FFF0E0</item>
+        <item name="pultStroke">#F2D9C0</item>
+        <item name="pultTextPrimary">#2B1A0E</item>
+        <item name="pultTextSecondary">#806A58</item>
+        <item name="pultAccent">#FF7A00</item>
+        <item name="pultAccent2">#FF9F0A</item>
+        <item name="pultOnAccent">#FFFFFF</item>
+        <item name="pultGood">#21A366</item>
+        <item name="pultBad">#E5484D</item>
+        <item name="pultWarn">#D48806</item>
+        <item name="pultGradStart">#FFFDF8</item>
+        <item name="pultGradCenter">#FFF5E8</item>
+        <item name="pultGradEnd">#FFEAD2</item>
+        <item name="pultRipple">#26FF7A00</item>
+        <item name="pultInputBg">#FFF4E6</item>
+        <item name="pultDpadBg">#FFF0E0</item>
+        <item name="pultPillBg">#FFF0E0</item>
+        <item name="pultTabSelectedBg">#FFE2C2</item>
+        <item name="pultTabSelectedStroke">#FFC58A</item>
+        <item name="pultMiniPadBg">#F5FFFDF9</item>
+        <item name="pultMiniPadStroke">#40C98A4B</item>
+        <item name="pultHintBg">#F5FFFFFF</item>
+        <item name="pultHintStroke">#33D9A066</item>
+        <item name="pultGrip">#66A86A2E</item>
+        <item name="pultAvatarBg">#FFE3C4</item>
+        <item name="pultTabRipple">#22FF7A00</item>
+        <item name="colorPrimary">?attr/pultAccent</item>
+        <item name="colorOnPrimary">?attr/pultOnAccent</item>
+        <item name="colorPrimaryContainer">?attr/pultAccent</item>
+        <item name="colorOnPrimaryContainer">?attr/pultOnAccent</item>
+        <item name="colorSecondary">?attr/pultAccent2</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">?attr/pultCard</item>
+        <item name="colorOnSurface">?attr/pultTextPrimary</item>
+        <item name="colorSurfaceVariant">?attr/pultCard2</item>
+        <item name="colorSurfaceContainerLowest">?attr/pultBg2</item>
+        <item name="colorSurfaceContainerLow">?attr/pultBg2</item>
+        <item name="colorSurfaceContainer">?attr/pultCard</item>
+        <item name="colorSurfaceContainerHigh">?attr/pultCard</item>
+        <item name="colorSurfaceContainerHighest">?attr/pultCard2</item>
+        <item name="colorOutlineVariant">?attr/pultStroke</item>
+        <item name="colorAccent">?attr/pultAccent</item>
+        <item name="android:colorAccent">?attr/pultAccent</item>
+        <item name="colorControlActivated">?attr/pultAccent</item>
+        <item name="colorControlNormal">?attr/pultTextSecondary</item>
+        <item name="colorOnSurfaceInverse">?attr/pultTextPrimary</item>
+        <item name="colorSurfaceInverse">?attr/pultCard</item>
+        <item name="colorOnSurfaceVariant">?attr/pultTextSecondary</item>
+        <item name="colorOutline">?attr/pultStroke</item>
+        <item name="colorError">?attr/pultBad</item>
+        <item name="colorControlHighlight">?attr/pultRipple</item>
+        <item name="android:colorBackground">?attr/pultBg</item>
+        <item name="android:windowBackground">@drawable/bg_app</item>
+        <item name="android:statusBarColor">?attr/pultBg</item>
+        <item name="android:navigationBarColor">?attr/pultBg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">?attr/pultTextPrimary</item>
+        <item name="android:textColorSecondary">?attr/pultTextSecondary</item>
+        <item name="materialButtonStyle">@style/Widget.Pult.Button</item>
+    </style>
+
+    <!-- Бургунди (тёмная) -->
+    <style name="Theme.Pult.Burgundy" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="pultBg">#170A10</item>
+        <item name="pultBg2">#22101A</item>
+        <item name="pultCard">#28131E</item>
+        <item name="pultCard2">#341A28</item>
+        <item name="pultStroke">#4A2838</item>
+        <item name="pultTextPrimary">#F6E9EE</item>
+        <item name="pultTextSecondary">#B895A5</item>
+        <item name="pultAccent">#D8A44A</item>
+        <item name="pultAccent2">#B03A5B</item>
+        <item name="pultOnAccent">#1B0A12</item>
+        <item name="pultGood">#4CC38A</item>
+        <item name="pultBad">#FF6B7A</item>
+        <item name="pultWarn">#F0B24A</item>
+        <item name="pultGradStart">#2A101C</item>
+        <item name="pultGradCenter">#1B0A13</item>
+        <item name="pultGradEnd">#10060B</item>
+        <item name="pultRipple">#33FFFFFF</item>
+        <item name="pultInputBg">#1E0D16</item>
+        <item name="pultDpadBg">#1E0D16</item>
+        <item name="pultPillBg">#341A28</item>
+        <item name="pultTabSelectedBg">#452236</item>
+        <item name="pultTabSelectedStroke">#6A3550</item>
+        <item name="pultMiniPadBg">#F0210E18</item>
+        <item name="pultMiniPadStroke">#40FFFFFF</item>
+        <item name="pultHintBg">#F0200D17</item>
+        <item name="pultHintStroke">#40FFFFFF</item>
+        <item name="pultGrip">#66FFFFFF</item>
+        <item name="pultAvatarBg">#4A2838</item>
+        <item name="pultTabRipple">#22FFFFFF</item>
+        <item name="colorPrimary">?attr/pultAccent</item>
+        <item name="colorOnPrimary">?attr/pultOnAccent</item>
+        <item name="colorPrimaryContainer">?attr/pultAccent</item>
+        <item name="colorOnPrimaryContainer">?attr/pultOnAccent</item>
+        <item name="colorSecondary">?attr/pultAccent2</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">?attr/pultCard</item>
+        <item name="colorOnSurface">?attr/pultTextPrimary</item>
+        <item name="colorSurfaceVariant">?attr/pultCard2</item>
+        <item name="colorSurfaceContainerLowest">?attr/pultBg2</item>
+        <item name="colorSurfaceContainerLow">?attr/pultBg2</item>
+        <item name="colorSurfaceContainer">?attr/pultCard</item>
+        <item name="colorSurfaceContainerHigh">?attr/pultCard</item>
+        <item name="colorSurfaceContainerHighest">?attr/pultCard2</item>
+        <item name="colorOutlineVariant">?attr/pultStroke</item>
+        <item name="colorAccent">?attr/pultAccent</item>
+        <item name="android:colorAccent">?attr/pultAccent</item>
+        <item name="colorControlActivated">?attr/pultAccent</item>
+        <item name="colorControlNormal">?attr/pultTextSecondary</item>
+        <item name="colorOnSurfaceInverse">?attr/pultTextPrimary</item>
+        <item name="colorSurfaceInverse">?attr/pultCard</item>
+        <item name="colorOnSurfaceVariant">?attr/pultTextSecondary</item>
+        <item name="colorOutline">?attr/pultStroke</item>
+        <item name="colorError">?attr/pultBad</item>
+        <item name="colorControlHighlight">?attr/pultRipple</item>
+        <item name="android:colorBackground">?attr/pultBg</item>
+        <item name="android:windowBackground">@drawable/bg_app</item>
+        <item name="android:statusBarColor">?attr/pultBg</item>
+        <item name="android:navigationBarColor">?attr/pultBg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">?attr/pultTextPrimary</item>
+        <item name="android:textColorSecondary">?attr/pultTextSecondary</item>
         <item name="materialButtonStyle">@style/Widget.Pult.Button</item>
     </style>
 
@@ -31,9 +280,9 @@
         <item name="cornerRadius">16dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
-        <item name="backgroundTint">@color/accent</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="iconTint">@color/white</item>
+        <item name="backgroundTint">?attr/pultAccent</item>
+        <item name="android:textColor">?attr/pultOnAccent</item>
+        <item name="iconTint">?attr/pultOnAccent</item>
     </style>
 
     <style name="Widget.Pult.Outlined" parent="Widget.Material3.Button.OutlinedButton">
@@ -41,9 +290,9 @@
         <item name="android:textSize">15sp</item>
         <item name="android:minHeight">54dp</item>
         <item name="cornerRadius">16dp</item>
-        <item name="strokeColor">@color/stroke</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="iconTint">@color/text_primary</item>
+        <item name="strokeColor">?attr/pultStroke</item>
+        <item name="android:textColor">?attr/pultTextPrimary</item>
+        <item name="iconTint">?attr/pultTextPrimary</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
     </style>
@@ -51,24 +300,24 @@
     <style name="Widget.Pult.Text" parent="Widget.Material3.Button.TextButton">
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/accent</item>
-        <item name="iconTint">@color/accent</item>
+        <item name="android:textColor">?attr/pultAccent</item>
+        <item name="iconTint">?attr/pultAccent</item>
     </style>
 
     <style name="Text.Title" parent="">
-        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColor">?attr/pultTextPrimary</item>
         <item name="android:textSize">28sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="Text.Section" parent="">
-        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColor">?attr/pultTextPrimary</item>
         <item name="android:textSize">17sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="Text.Body" parent="">
-        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textColor">?attr/pultTextSecondary</item>
         <item name="android:textSize">13sp</item>
         <item name="android:lineSpacingExtra">3dp</item>
     </style>
@@ -79,7 +328,7 @@
         <item name="android:background">@drawable/bg_btn_round</item>
         <item name="android:padding">17dp</item>
         <item name="android:scaleType">fitCenter</item>
-        <item name="android:tint">@color/text_primary</item>
+        <item name="android:tint">?attr/pultTextPrimary</item>
         <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
     </style>
 
@@ -89,7 +338,7 @@
         <item name="android:background">@drawable/bg_btn_round</item>
         <item name="android:padding">8dp</item>
         <item name="android:scaleType">fitCenter</item>
-        <item name="android:tint">@color/text_primary</item>
+        <item name="android:tint">?attr/pultTextPrimary</item>
         <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
     </style>
 
@@ -97,7 +346,7 @@
         <item name="android:layout_width">70dp</item>
         <item name="android:layout_height">70dp</item>
         <item name="android:padding">20dp</item>
-        <item name="android:tint">@color/accent</item>
+        <item name="android:tint">?attr/pultAccent</item>
     </style>
 
     <style name="GamepadToolButton">
@@ -106,7 +355,7 @@
         <item name="android:background">@drawable/bg_btn_round</item>
         <item name="android:padding">9dp</item>
         <item name="android:scaleType">fitCenter</item>
-        <item name="android:tint">@color/text_secondary</item>
+        <item name="android:tint">?attr/pultTextSecondary</item>
         <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
     </style>
 
@@ -115,7 +364,7 @@
         <item name="android:layout_height">40dp</item>
         <item name="android:background">@drawable/bg_pill</item>
         <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColor">?attr/pultTextPrimary</item>
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:clickable">true</item>
@@ -127,7 +376,7 @@
         <item name="android:layout_height">50dp</item>
         <item name="android:background">@drawable/bg_btn_round</item>
         <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/bg</item>
+        <item name="android:textColor">?attr/pultBg</item>
         <item name="android:textSize">18sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
@@ -141,7 +390,7 @@
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/bg_pill</item>
         <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textColor">?attr/pultTextSecondary</item>
         <item name="android:textSize">11sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:clickable">true</item>
@@ -153,7 +402,7 @@
         <item name="android:layout_height">32dp</item>
         <item name="android:background">@drawable/bg_pill</item>
         <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textColor">?attr/pultTextSecondary</item>
         <item name="android:textSize">11sp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>

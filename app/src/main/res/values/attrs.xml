@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="pultBg" format="color" />
+    <attr name="pultBg2" format="color" />
+    <attr name="pultCard" format="color" />
+    <attr name="pultCard2" format="color" />
+    <attr name="pultStroke" format="color" />
+    <attr name="pultTextPrimary" format="color" />
+    <attr name="pultTextSecondary" format="color" />
+    <attr name="pultAccent" format="color" />
+    <attr name="pultAccent2" format="color" />
+    <attr name="pultOnAccent" format="color" />
+    <attr name="pultGood" format="color" />
+    <attr name="pultBad" format="color" />
+    <attr name="pultWarn" format="color" />
+    <attr name="pultGradStart" format="color" />
+    <attr name="pultGradCenter" format="color" />
+    <attr name="pultGradEnd" format="color" />
+    <attr name="pultRipple" format="color" />
+    <attr name="pultInputBg" format="color" />
+    <attr name="pultDpadBg" format="color" />
+    <attr name="pultPillBg" format="color" />
+    <attr name="pultTabSelectedBg" format="color" />
+    <attr name="pultTabSelectedStroke" format="color" />
+    <attr name="pultMiniPadBg" format="color" />
+    <attr name="pultMiniPadStroke" format="color" />
+    <attr name="pultHintBg" format="color" />
+    <attr name="pultHintStroke" format="color" />
+    <attr name="pultGrip" format="color" />
+    <attr name="pultAvatarBg" format="color" />
+    <attr name="pultTabRipple" format="color" />
+</resources>
