@@ -130,6 +130,7 @@ class MainActivity : AppCompatActivity() {
         }.getOrNull()
         binding.tvVersion.text = "Версия ${versionName ?: "—"}"
 
+        binding.btnSecurity.setOnClickListener { showSecurity() }
         binding.btnTheme.setOnClickListener { showThemePicker() }
         binding.btnConnect.setOnClickListener { connect() }
         binding.btnScan.setOnClickListener { scan() }
@@ -931,6 +932,66 @@ class MainActivity : AppCompatActivity() {
             return
         }
         startActivity(Intent(this, RemoteActivity::class.java))
+    }
+
+    private fun showSecurity() {
+        val text = """
+            Что защищено:
+            • PultTV не открывает портов на телефоне.
+            • Агент на ТВ слушает только 127.0.0.1 внутри телевизора — снаружи к нему не подключиться, только через уже разрешённый ADB.
+            • Режим «без отладки»: соединение зашифровано (TLS), сертификат ТВ запоминается и проверяется при каждом подключении.
+            • Ключи доступа лежат только в приватной памяти телефона, резервные копии отключены.
+            • Приложение не отправляет данные в интернет и не просит лишних разрешений.
+
+            Про ADB (отладку по сети):
+            • Порт 5555 на ТВ открыт для всей Wi-Fi сети и работает без шифрования — это системная отладка Android, а не PultTV.
+            • Подключиться может только тот, кому на экране ТВ нажали «Разрешить отладку». Если нажать «Всегда разрешать», этот телефон будет подключаться без спроса.
+            • Выключай «Отладку по сети» на ТВ, когда не пользуешься экраном и списком приложений.
+            • Не используй ADB в чужом или гостевом Wi-Fi. Для постоянного пульта лучше «Подключить без отладки».
+            • Если «Отладка по сети» не нужна совсем — выключи её в настройках разработчика на ТВ, порт закроется.
+        """.trimIndent()
+        AlertDialog.Builder(this)
+            .setTitle("Безопасность")
+            .setMessage(text)
+            .setPositiveButton("Понятно", null)
+            .setNeutralButton("Сбросить ключи доступа") { _, _ -> confirmResetKeys() }
+            .show()
+    }
+
+    private fun confirmResetKeys() {
+        AlertDialog.Builder(this)
+            .setTitle("Сбросить ключи доступа?")
+            .setMessage(
+                "Будут удалены ключ ADB и сопряжение «без отладки» на этом телефоне. " +
+                    "При следующем подключении телевизор снова запросит разрешение (или код)."
+            )
+            .setPositiveButton("Сбросить") { _, _ -> resetAccessKeys() }
+            .setNegativeButton("Отмена", null)
+            .show()
+    }
+
+    private fun resetAccessKeys() {
+        stopHid()
+        Session.agent?.close()
+        Session.agent = null
+        Session.adb?.close()
+        Session.adb = null
+        Session.atv?.close()
+        Session.atv = null
+        Session.tvIp = ""
+        Session.tvName = "Телевизор"
+        AdbKeyStore.reset(this)
+        atvStore.resetIdentity()
+        atvStore.clearAllPins()
+        store.ip = null
+        store.name = null
+        store.mode = "adb"
+        binding.etIp.setText("")
+        binding.tvName.isVisible = false
+        binding.btnOpenRemote.isEnabled = false
+        setStatus("Не подключено", null)
+        binding.hint.text = "Ключи доступа удалены. При следующем подключении ТВ снова запросит разрешение."
+        toast("Ключи доступа сброшены")
     }
 
     private fun showThemePicker() {

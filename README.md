@@ -1,10 +1,10 @@
 # Пульт для ТВ (Android TV)
 
-[![Скачать APK](https://img.shields.io/badge/Скачать_APK-v1.11.0-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/smoki-mo11/PultTV/releases/latest/download/PultTV-v1.11.0.apk)
+[![Скачать APK](https://img.shields.io/badge/Скачать_APK-v1.11.1-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/smoki-mo11/PultTV/releases/latest/download/PultTV-v1.11.1.apk)
 
 Пульт, клавиатура, экран и геймпад для Android TV. Работает по Wi-Fi (ADB или без отладки) и Bluetooth. Без аккаунтов, облака и рекламы.
 
-**[⬇️ Скачать APK — PultTV v1.11.0](https://github.com/smoki-mo11/PultTV/releases/latest/download/PultTV-v1.11.0.apk)** · Android 8.0+
+**[⬇️ Скачать APK — PultTV v1.11.1](https://github.com/smoki-mo11/PultTV/releases/latest/download/PultTV-v1.11.1.apk)** · Android 8.0+
 
 ## Как выглядит
 
@@ -64,6 +64,9 @@
 - Связь только напрямую по локальной сети: без облака, аккаунтов и аналитики.
 - В режиме без отладки соединение зашифровано, сертификат ТВ запоминается и проверяется при подключении.
 - Ключи хранятся только на устройстве. Нет доступа к файлам, контактам и микрофону.
+- В приложении есть экран **«Безопасность»**: памятка о рисках ADB и сброс ключей доступа (ТВ заново запросит разрешение).
+- PultTV не открывает портов на телефоне; агент на ТВ слушает только `127.0.0.1` и доступен лишь через разрешённый ADB.
+- Порт `5555` открывает системная «Отладка по сети» на ТВ — включай её только по необходимости и отключай в настройках разработчика, когда не пользуешься.
 
 ## Если что-то не работает
 

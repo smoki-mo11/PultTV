@@ -20,8 +20,8 @@ android {
         applicationId = "tv.pult.remote"
         minSdk = 26
         targetSdk = 34
-        versionCode = 21
-        versionName = "1.11.0"
+        versionCode = 22
+        versionName = "1.11.1"
     }
 
     signingConfigs {

@@ -84,6 +84,11 @@ class AtvCertStore(context: Context) : AtvPinStore {
         prefs.edit().remove(pinKey(host)).apply()
     }
 
+    @Synchronized
+    fun clearAllPins() {
+        prefs.edit().clear().apply()
+    }
+
     private fun pinKey(host: String): String = "pin_" + host
 
     private companion object {

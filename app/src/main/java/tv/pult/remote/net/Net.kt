@@ -13,7 +13,7 @@ import java.net.NetworkInterface
 import java.net.Socket
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.util.Random
+import java.security.SecureRandom
 import java.util.zip.CRC32
 
 object Net {
@@ -160,7 +160,7 @@ object Net {
     }
 
     private fun tlsClientHello(): ByteArray {
-        val random = ByteArray(32).also { Random().nextBytes(it) }
+        val random = ByteArray(32).also { SecureRandom().nextBytes(it) }
         val suites = intArrayOf(0x1301, 0x1302, 0xc02f, 0xc030, 0x009c, 0x009d)
         val body = ByteArrayOutputStream()
         body.write(0x03)
